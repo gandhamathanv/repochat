@@ -1,0 +1,70 @@
+# Dev stack: `docker compose up` → db + backend (hot reload) + frontend (Vite HMR).
+# Prod images: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build`.
+name: codedocs
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: codedocs
+      POSTGRES_PASSWORD: codedocs
+      POSTGRES_DB: codedocs
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # <- vectors live here (table chunks.embedding)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codedocs -d codedocs"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://codedocs:codedocs@db:5432/codedocs
+      TEST_DATABASE_URL: postgresql://codedocs:codedocs@db:5432/codedocs
+      REPOS_DIR: /data/repos
+      MODEL_CACHE_DIR: /models
+      CORS_ORIGINS: '["http://localhost:5173"]'
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/tests:/app/tests
+      - ./backend/migrations:/app/migrations
+      - repos_data:/data/repos
+      - model_cache:/models
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  repos_data:
+  model_cache:

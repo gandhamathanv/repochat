@@ -1,0 +1,280 @@
+{
+  "repo": {
+    "url": "https://github.com/miguelgrinberg/microblog-api",
+    "commit_sha": "e250d7115b47010ff0e7051d5868485fff4e32fb"
+  },
+  "items": [
+    {
+      "id": "ep-posts",
+      "category": "endpoints",
+      "question": "What API endpoints does this project expose for managing posts?",
+      "expected_paths": ["api/posts.py"],
+      "expected_keywords": ["/posts", "/feed", "DELETE"],
+      "answerable": true
+    },
+    {
+      "id": "ep-follow",
+      "category": "endpoints",
+      "question": "Which endpoints let a user follow and unfollow other users?",
+      "expected_paths": ["api/users.py"],
+      "expected_keywords": ["/me/following", "POST", "DELETE"],
+      "answerable": true
+    },
+    {
+      "id": "ep-tokens",
+      "category": "endpoints",
+      "question": "What endpoints exist for authentication tokens, password reset and OAuth2 login?",
+      "expected_paths": ["api/tokens.py"],
+      "expected_keywords": ["/tokens", "reset", "oauth2"],
+      "answerable": true
+    },
+    {
+      "id": "ep-prefix",
+      "category": "endpoints",
+      "question": "Under which URL prefix are the tokens, users and posts blueprints registered?",
+      "expected_paths": ["api/app.py"],
+      "expected_keywords": ["/api", "blueprint"],
+      "answerable": true
+    },
+    {
+      "id": "dep-main",
+      "category": "dependencies",
+      "question": "What are the main Python dependencies of this project?",
+      "expected_paths": ["pyproject.toml", "requirements.txt"],
+      "expected_keywords": ["flask", "sqlalchemy", "marshmallow", "pyjwt"],
+      "answerable": true
+    },
+    {
+      "id": "dep-docs",
+      "category": "dependencies",
+      "question": "Which library generates the API documentation?",
+      "expected_paths": ["pyproject.toml", "requirements.txt", "api/app.py", "api/__init__.py"],
+      "expected_keywords": ["apifairy"],
+      "answerable": true
+    },
+    {
+      "id": "dep-dev",
+      "category": "dependencies",
+      "question": "Which packages are only needed for development and testing?",
+      "expected_paths": ["pyproject.toml", "requirements-dev.txt"],
+      "expected_keywords": ["pytest", "flake8", "tox"],
+      "answerable": true
+    },
+    {
+      "id": "where-password",
+      "category": "where",
+      "question": "Where is password hashing and verification implemented?",
+      "expected_paths": ["api/models.py"],
+      "expected_keywords": ["password_hash", "verify_password"],
+      "answerable": true
+    },
+    {
+      "id": "where-pagination",
+      "category": "where",
+      "question": "Where is pagination implemented?",
+      "expected_paths": ["api/decorators.py"],
+      "expected_keywords": ["paginated_response", "offset", "limit"],
+      "answerable": true
+    },
+    {
+      "id": "where-errors",
+      "category": "where",
+      "question": "Where are exceptions turned into JSON error responses?",
+      "expected_paths": ["api/errors.py"],
+      "expected_keywords": ["HTTPException", "errorhandler"],
+      "answerable": true
+    },
+    {
+      "id": "where-config",
+      "category": "where",
+      "question": "Where are the configuration options and environment variables defined?",
+      "expected_paths": ["config.py"],
+      "expected_keywords": ["SECRET_KEY", "DATABASE_URL"],
+      "answerable": true
+    },
+    {
+      "id": "where-schema",
+      "category": "where",
+      "question": "Where is the database schema defined, and where are the migrations?",
+      "expected_paths": ["api/models.py", "migrations/versions/8388415d2247_users_and_posts.py"],
+      "expected_keywords": ["alembic", "migrations"],
+      "answerable": true
+    },
+    {
+      "id": "where-email",
+      "category": "where",
+      "question": "Where is the password reset email sent?",
+      "expected_paths": ["api/email.py", "api/tokens.py"],
+      "expected_keywords": ["send_email", "thread"],
+      "answerable": true
+    },
+    {
+      "id": "how-refresh",
+      "category": "how",
+      "question": "How does token refresh work, and what happens if an already-used refresh token is presented again?",
+      "expected_paths": ["api/tokens.py", "api/models.py"],
+      "expected_keywords": ["refresh", "revoke"],
+      "answerable": true
+    },
+    {
+      "id": "how-feed",
+      "category": "how",
+      "question": "How does the feed endpoint decide which posts to return?",
+      "expected_paths": ["api/posts.py", "api/models.py"],
+      "expected_keywords": ["follow", "followed_posts_select"],
+      "answerable": true
+    },
+    {
+      "id": "how-access-token",
+      "category": "how",
+      "question": "How are access tokens generated and validated?",
+      "expected_paths": ["api/models.py", "api/auth.py"],
+      "expected_keywords": ["jwt", "HS256", "expir"],
+      "answerable": true
+    },
+    {
+      "id": "how-disable-auth",
+      "category": "how",
+      "question": "How can authentication be disabled during development?",
+      "expected_paths": ["api/auth.py", "config.py"],
+      "expected_keywords": ["DISABLE_AUTH", "verify_token"],
+      "answerable": true
+    },
+    {
+      "id": "how-oauth2",
+      "category": "how",
+      "question": "How does the OAuth2 login flow work?",
+      "expected_paths": ["api/tokens.py"],
+      "expected_keywords": ["state", "authorize", "access_token", "email"],
+      "answerable": true
+    },
+    {
+      "id": "fu-pagination-max",
+      "category": "follow_up",
+      "history": [
+        {"role": "user", "content": "Where is pagination implemented?"},
+        {"role": "assistant", "content": "Pagination is implemented by the paginated_response decorator in api/decorators.py [1]."}
+      ],
+      "question": "What is the maximum page size it allows by default?",
+      "expected_paths": ["api/decorators.py"],
+      "expected_keywords": ["25", "max_limit"],
+      "answerable": true
+    },
+    {
+      "id": "fu-post-permissions",
+      "category": "follow_up",
+      "history": [
+        {"role": "user", "content": "What endpoints handle posts?"},
+        {"role": "assistant", "content": "The posts blueprint in api/posts.py defines routes to create, read, list, edit and delete posts [1]."}
+      ],
+      "question": "Who is allowed to edit or delete them, and what error is returned otherwise?",
+      "expected_paths": ["api/posts.py"],
+      "expected_keywords": ["author", "403"],
+      "answerable": true
+    },
+    {
+      "id": "un-frontend",
+      "category": "unanswerable",
+      "question": "Which state management library does the React front end use?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-payments",
+      "category": "unanswerable",
+      "question": "Which payment provider does the app integrate for subscriptions?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-k8s",
+      "category": "unanswerable",
+      "question": "Where are the Kubernetes manifests and Helm charts for deploying this service?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-redis",
+      "category": "unanswerable",
+      "question": "How does the Redis-backed rate limiter protect the login endpoint?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-sourdough",
+      "category": "unanswerable",
+      "question": "How do I bake a sourdough loaf at home?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-capital",
+      "category": "unanswerable",
+      "question": "What is the capital city of Australia?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-graphql",
+      "category": "unanswerable",
+      "question": "Where is the GraphQL schema and resolver layer defined?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-stripe",
+      "category": "unanswerable",
+      "question": "How does the Stripe webhook handler verify event signatures?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-celery",
+      "category": "unanswerable",
+      "question": "Which Celery tasks run in the background and how are they scheduled?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-websocket",
+      "category": "unanswerable",
+      "question": "How does the WebSocket chat feature broadcast messages to connected clients?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-s3",
+      "category": "unanswerable",
+      "question": "How are user avatar images uploaded to S3?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-stripe-api",
+      "category": "unanswerable",
+      "question": "Which API endpoints does the Stripe payment integration expose?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "un-kafka",
+      "category": "unanswerable",
+      "question": "Which Kafka topics does the service publish events to?",
+      "expected_paths": [],
+      "expected_keywords": [],
+      "answerable": false
+    }
+  ]
+}

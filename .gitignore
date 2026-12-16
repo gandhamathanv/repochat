@@ -1,0 +1,54 @@
+# Secrets — never commit (CLAUDE.md rule 11/22)
+.env
+.env.*
+!.env.example
+
+# Vector DB / runtime data (CLAUDE.md rule 22)
+chroma/
+chroma_db/
+.chroma/
+*.sqlite3
+data/uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+
+# Claude Code local (personal) settings
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.log
+
+# Agent git worktrees
+.claude/worktrees/
+
+# Playwright MCP scratch output
+.playwright-mcp/
+
+# Additional virtualenvs, build output, runtime data
+venv/
+env/
+build/
+coverage/
+data/repos/
+repos_data/
+*.zip
+*.faiss
+*.lance
+.chroma/

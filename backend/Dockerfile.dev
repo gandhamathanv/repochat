@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+# Non-root. Named volumes mounted at /data/repos and /models inherit this ownership when they are
+# first created (an older root-owned volume needs `docker compose down -v`).
+RUN useradd --uid 10001 --create-home app \
+    && mkdir -p /app /venv /data/repos /models \
+    && chown app:app /app /venv /data/repos /models
+USER app
+WORKDIR /app
+ENV UV_PROJECT_ENVIRONMENT=/venv UV_LINK_MODE=copy PATH=/venv/bin:$PATH
+COPY --chown=app:app pyproject.toml uv.lock .python-version ./
+RUN uv sync --frozen --no-install-project
+# Pre-download tree-sitter grammars used by the chunker (otherwise fetched on first use).
+RUN python -c "import tree_sitter_language_pack as p; [p.get_language(l) for l in ('python','javascript','typescript','tsx','go','java')]"
+COPY --chown=app:app . .
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "app"]

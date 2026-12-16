@@ -1,0 +1,33 @@
+# Production-style override. Run:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Only the frontend (nginx) is published; it proxies /api to the backend, so there is no CORS.
+services:
+  db:
+    ports: !reset []
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        EMBEDDING_MODEL: ${EMBEDDING_MODEL:-jinaai/jina-embeddings-v2-base-code}
+    ports: !reset []
+    # Source, tests and model cache are baked into the image; only cloned repos persist.
+    volumes: !override
+      - repos_data:/data/repos
+    environment:
+      CORS_ORIGINS: '["http://localhost:8080"]'
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_CONTEXT_WINDOW: ${VITE_CONTEXT_WINDOW:-1000000}
+    environment: !reset {}
+    ports: !override
+      - "${FRONTEND_PORT:-8080}:8080"
+    volumes: !reset []
+    restart: unless-stopped

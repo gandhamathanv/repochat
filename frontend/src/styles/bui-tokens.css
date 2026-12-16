@@ -1,0 +1,241 @@
+/*
+ * Design tokens adapted from Beautiful UI (https://www.beautifului.dev),
+ * Copyright (c) 2026 Shane Levine, MIT License (see components/bui/LICENSE).
+ *
+ * Two deliberate differences from the original foundation.css:
+ *  - Beautiful UI's blue `--accent` is named `--brand*` here, because shadcn uses
+ *    `--accent` for the hover surface and the two must not collide.
+ *  - The layered shadow stacks are hand-tuned plain CSS variables instead of the
+ *    `shadow-plugin` package, so no dependency is added.
+ */
+
+:root {
+  /* surfaces: cool, blue-tinted neutrals */
+  --page: oklch(0.985 0.001 286.376);
+  --canvas: oklch(0.961 0.002 247.84);
+  --surface: oklch(1 0 0);
+  --inset: oklch(0.979 0.002 247.839);
+  --hover: oklch(0.97 0.002 247.839);
+  --hover-2: oklch(0.933 0.003 247.86);
+
+  /* ink ramp */
+  --ink: oklch(0.247 0.006 258.361);
+  --ink-2: oklch(0.506 0.01 264.477);
+  /* text-safe tertiary (>= 4.5:1 on page, surface, field, inset, hover) */
+  --ink-3: oklch(0.53 0.01 264.5);
+  /* decorative only (icons, rules): ~2.6:1, never for text */
+  --ink-4: oklch(0.695 0.009 264.505);
+
+  /* borders: solid, not alpha */
+  --line: oklch(0.946 0.003 264.542);
+  --line-strong: oklch(0.912 0.005 258.326);
+  --field: oklch(0.961 0.001 286.375);
+
+  /* brand (Beautiful UI's accent) */
+  --brand: oklch(0.626 0.205 254.947);
+  --brand-ink: oklch(0.556 0.187 255.617);
+  --brand-tint: oklch(0.96 0.019 252.878);
+
+  /* semantic, used sparingly */
+  --green: oklch(0.603 0.155 150.883);
+  --green-tint: oklch(0.958 0.017 159.118);
+  --orange: oklch(0.689 0.179 49.902);
+  --orange-tint: oklch(0.964 0.021 67.581);
+  --red: oklch(0.621 0.192 23.042);
+  --red-tint: oklch(0.956 0.017 17.462);
+  /* red for text: --red is 3.8:1 on page in light */
+  --red-ink: oklch(0.55 0.19 23);
+
+  --tooltip-bg: oklch(0.272 0.008 264.435);
+  --tooltip-fg: oklch(0.976 0.002 247.839);
+
+  /* shadows: soft layered stacks plus a hairline ring */
+  --bui-shadow-xs: 0 1px 2px oklch(0.21 0.034 263 / 0.05);
+  --bui-shadow-sm: 0 1px 2px oklch(0.21 0.034 263 / 0.04), 0 2px 4px oklch(0.21 0.034 263 / 0.04);
+  --bui-shadow-md:
+    0 1px 2px oklch(0.21 0.034 263 / 0.04), 0 4px 8px oklch(0.21 0.034 263 / 0.05),
+    0 8px 16px oklch(0.21 0.034 263 / 0.04);
+  --bui-shadow-lg:
+    0 2px 4px oklch(0.21 0.034 263 / 0.04), 0 8px 16px oklch(0.21 0.034 263 / 0.06),
+    0 16px 32px oklch(0.21 0.034 263 / 0.06);
+  --bui-shadow-hairline: 0 0 0 1px var(--line);
+  --bui-shadow-btn: 0 0 0 1px var(--line-strong), var(--bui-shadow-xs);
+  --bui-shadow-card: 0 0 0 1px var(--line), var(--bui-shadow-sm);
+  --bui-shadow-raised: 0 0 0 1px var(--line), var(--bui-shadow-md);
+  --bui-shadow-overlay: 0 0 0 1px var(--line), var(--bui-shadow-lg);
+}
+
+.dark {
+  --page: oklch(0.209 0.004 264.477);
+  --canvas: oklch(0.231 0.004 264.487);
+  --surface: oklch(0.26 0.006 271.191);
+  --inset: oklch(0.243 0.004 264.492);
+  --hover: oklch(0.289 0.006 271.22);
+  --hover-2: oklch(0.318 0.007 274.747);
+
+  --ink: oklch(0.964 0.002 247.839);
+  --ink-2: oklch(0.731 0.008 260.731);
+  --ink-3: oklch(0.68 0.01 264.5);
+  --ink-4: oklch(0.541 0.01 264.484);
+
+  --line: oklch(0.308 0.006 258.354);
+  --line-strong: oklch(0.356 0.007 264.474);
+  --field: oklch(0.293 0.006 271.223);
+
+  --brand: oklch(0.68 0.173 253.301);
+  --brand-ink: oklch(0.788 0.113 248.33);
+  --brand-tint: oklch(0.68 0.173 253.301 / 0.16);
+
+  --green: oklch(0.705 0.154 153.814);
+  --green-tint: oklch(0.705 0.154 153.814 / 0.14);
+  --orange: oklch(0.746 0.156 55.642);
+  --orange-tint: oklch(0.746 0.156 55.642 / 0.14);
+  --red: oklch(0.666 0.18 21.433);
+  --red-tint: oklch(0.666 0.18 21.433 / 0.14);
+  --red-ink: var(--red);
+
+  --tooltip-bg: oklch(0.182 0.004 264.459);
+  --tooltip-fg: oklch(0.964 0.002 247.839);
+
+  /* in dark mode the ring is a faint light edge that dissolves into the shadow */
+  --bui-shadow-btn: 0 0 0 1px oklch(1 0 0 / 0.1), 0 1px 2px oklch(0 0 0 / 0.3);
+  --bui-shadow-card:
+    0 0 0 1px oklch(1 0 0 / 0.11), 0 1px 2px oklch(0 0 0 / 0.2), 0 2px 6px oklch(0 0 0 / 0.2);
+  --bui-shadow-raised: 0 0 0 1px oklch(1 0 0 / 0.13), 0 2px 10px oklch(0 0 0 / 0.22);
+  --bui-shadow-overlay: 0 0 0 1px oklch(1 0 0 / 0.15), 0 8px 28px oklch(0 0 0 / 0.34);
+}
+
+/* shadcn variables, remapped onto the palette above so every shadcn primitive follows it */
+:root {
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--surface);
+  --secondary: var(--hover);
+  --secondary-foreground: var(--ink);
+  --muted: var(--inset);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--hover);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--brand);
+  --chart-1: var(--ink-3);
+  --chart-2: var(--ink-2);
+  --chart-3: var(--brand);
+  --chart-4: var(--green);
+  --chart-5: var(--orange);
+  --radius: 0.625rem;
+  --sidebar: var(--canvas);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--hover);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand);
+}
+
+@keyframes shimmer-text {
+  from {
+    background-position: 150% center;
+  }
+  to {
+    background-position: -50% center;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pixel-on {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  18%,
+  42% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.15;
+  }
+}
+
+/* Animation classes. Delays and durations arrive as CSS variables, never inline
+ * `animation`, so the reduced-motion guard below always wins. */
+.bui-shimmer {
+  background-image: linear-gradient(90deg, var(--ink-3) 35%, var(--ink) 50%, var(--ink-3) 65%);
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 1.8s linear infinite;
+}
+
+.bui-pixel {
+  opacity: 0.15;
+  animation: pixel-on var(--bui-dur, 650ms) ease-in-out var(--bui-delay, 0ms) infinite;
+}
+
+.bui-fade-up {
+  animation: fade-up 400ms cubic-bezier(0.23, 1, 0.32, 1) var(--bui-delay, 0ms) both;
+}
+
+.bui-fade-in {
+  animation: fade-in 300ms ease-out var(--bui-delay, 0ms) both;
+}
+
+.bui-pop-in {
+  animation: pop-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bui-shimmer {
+    animation: none;
+    background-image: none;
+    color: var(--ink-2);
+  }
+
+  .bui-pixel {
+    animation: none;
+  }
+
+  .bui-fade-up,
+  .bui-fade-in,
+  .bui-pop-in {
+    animation: none;
+  }
+}
